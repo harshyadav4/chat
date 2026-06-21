@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+/*
+ * Telegram-style chat wallpaper: a soft tint with a subtle dot texture.
+ * Light and dark variants.
+ */
+.chat-wallpaper {
+  background-color: #dfe7ec;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .chat-wallpaper {
+    background-color: #0e1621;
+    background-image: radial-gradient(
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+}
+
+/* Thin, unobtrusive scrollbars to match the chat aesthetic. */
+.scroll-slim {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}
+.scroll-slim::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scroll-slim::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 9999px;
+}
+@media (prefers-color-scheme: dark) {
+  .scroll-slim {
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  }
+  .scroll-slim::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+}
